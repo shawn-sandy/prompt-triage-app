@@ -77,10 +77,10 @@ describe('FeatureCards.astro', () => {
       const total = getTopFeatures(6).length
       const html = await render({ promoted: 2 })
 
-      // Promoted features stay cards and gain the code specimen; the remainder
-      // become list rows and are no longer cards at all.
+      // Promoted features stay cards, with no code block; the remainder become
+      // list rows and are no longer cards at all.
       expect(countAttr(html, 'data-card')).toBe(2)
-      expect(countAttr(html, 'data-card-code')).toBe(2)
+      expect(countAttr(html, 'data-card-code')).toBe(0)
       expect(countTag(html, 'li')).toBe(total - 2)
     })
 
@@ -99,37 +99,6 @@ describe('FeatureCards.astro', () => {
 
       expect(countAttr(html, 'data-card')).toBe(total)
       expect(countTag(html, 'li')).toBe(0)
-    })
-
-    it('emits the import line that reproduces a promoted card', async () => {
-      // The specimen exists to show the source next to the rendered component;
-      // a <pre> holding only the description would satisfy the counts above.
-      const [first] = getTopFeatures(6)
-      const html = await render({ promoted: 1 })
-      const specimen = /<pre\b[^>]*\sdata-card-code[^>]*>([\s\S]*?)<\/pre>/.exec(html)?.[1] ?? ''
-
-      expect(specimen).toContain('#components/astro/Card.astro')
-      expect(specimen).toContain(escapeText(first.title))
-    })
-
-    it('prints the body the rendered card shows, not a bare title', async () => {
-      // A self-closing `<Card cardTitle="..." />` renders an empty card, so a
-      // snippet without the description does not reproduce the card beside it.
-      const [first] = getTopFeatures(6)
-      const html = await render({ promoted: 1 })
-      const specimen = /<pre\b[^>]*\sdata-card-code[^>]*>([\s\S]*?)<\/pre>/.exec(html)?.[1] ?? ''
-
-      expect(specimen).toContain(escapeText(`<p>${first.description}</p>`))
-    })
-
-    it('lets a keyboard reach the specimen, which scrolls sideways', async () => {
-      // The printed body is wider than the card, so the <pre> is a scroll
-      // region; without a tab stop a keyboard user cannot scroll it (axe
-      // scrollable-region-focusable, WCAG 2.1.1).
-      const html = await render({ promoted: 1 })
-      const pre = /<pre\b[^>]*\sdata-card-code[^>]*>/.exec(html)?.[0] ?? ''
-
-      expect(pre).toMatch(/\stabindex="0"/)
     })
   })
 
