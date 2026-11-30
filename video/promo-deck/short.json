@@ -125,7 +125,7 @@
       }
     },
     {
-      "vo": "It is a dialog, not an override. Switch moves the whole session. Keep model, effort low is offered first for simple prompts. A read-as line restates your prompt so a misread shows early. And a long-running rating offers one click down to opus.",
+      "vo": "It is a dialog, not an override. Switch moves the whole session. Keep model, effort low is offered for simple prompts. A read-as line restates your prompt so a misread shows early. And a long-running rating offers one click down to opus.",
       "scene": {
         "kind": "list",
         "kicker": "> The dialog",
@@ -142,7 +142,7 @@
           {
             "icon": "FiSliders",
             "title": "Keep model, effort low",
-            "desc": "Offered first for simple prompts",
+            "desc": "Offered for simple prompts",
             "cue": {
               "word": "keep"
             }
@@ -167,7 +167,7 @@
       }
     },
     {
-      "vo": "Sometimes the fix is effort, not the model. Simple keeps your model with effort low. Moderate sets a medium floor. Complex and long-running set a high floor. Run slash effort and the floor goes away.",
+      "vo": "Sometimes the fix is effort, not the model. Simple keeps your model with effort low. Moderate, complex and long-running each set a medium floor. Run slash effort and the floor goes away.",
       "scene": {
         "kind": "grid",
         "kicker": "> Effort",
@@ -189,14 +189,14 @@
           },
           {
             "icon": "FiTrendingUp",
-            "label": "complex: floor high",
+            "label": "complex: floor medium",
             "cue": {
               "word": "complex"
             }
           },
           {
             "icon": "FiClock",
-            "label": "long-running: floor high, plus fable",
+            "label": "long-running: floor medium, plus fable",
             "cue": {
               "word": "long-running"
             }
@@ -349,7 +349,7 @@
       }
     },
     {
-      "vo": "Receipts, not vibes. Slash triage-stats logs every rating, with the model before and after and the option you picked, but no prompt text. It shows the cost per decision, and it makes no model call.",
+      "vo": "Receipts, not vibes. The plugin logs every rating, with the model before and after and the option you picked, but no prompt text. Slash triage-stats shows the cost per decision, and it makes no model call.",
       "scene": {
         "kind": "list",
         "kicker": "> Stats",
@@ -465,7 +465,7 @@
       }
     },
     {
-      "vo": "Try it on a vague prompt. Open a new session, type something vague on purpose, and pick Refine prompt. It costs one small haiku request per session, plus one each time you refine. If the rating gets it wrong, tell me.",
+      "vo": "Try it on a vague prompt. Open a new session, type something vague on purpose, and pick Refine prompt. The rating costs one small haiku request per session. Each refine adds one more, a second if you answer its questions, and the rewrite is rated again when you send it. If the rating gets it wrong, tell me.",
       "scene": {
         "kind": "cta",
         "headline": "Try it on a vague prompt.",

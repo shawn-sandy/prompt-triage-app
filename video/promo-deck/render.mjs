@@ -36,7 +36,9 @@ const bgCss = `:root{--scene-tint-rgb:${TINT}}${sceneCss}.pt-bg{position:absolut
 
 const [cmd, ...rest] = process.argv.slice(2)
 const outFlag = rest.indexOf('--out')
-const out = outFlag >= 0 ? resolve(String(rest[outFlag + 1])) : null
+const outArg = outFlag >= 0 ? rest[outFlag + 1] : undefined
+if (outFlag >= 0 && (!outArg || outArg.startsWith('--'))) throw new Error('--out needs a file path')
+const out = outArg ? resolve(outArg) : null
 const file = (/** @type {string} */ name) => join(here, name)
 
 const loaded = loadSpec(file('short.json'))
@@ -160,7 +162,11 @@ switch (cmd) {
   }
   case 'deck': {
     const pptx = out ?? file('deck.pptx')
-    await writeDeck(loaded, pptx)
+    // Built beside the output and only copied over it at the end, so a failed
+    // contrast check or patch leaves the previous deck as it was.
+    mkdirSync(build, { recursive: true })
+    const draft = join(build, 'deck.engine.pptx')
+    await writeDeck(loaded, draft)
     const images = await patternImages()
     for (const key of ['accent', 'muted']) {
       const ratio = await worstContrast(images, spec.brand.colors[key])
@@ -173,7 +179,7 @@ switch (cmd) {
         )
     }
     // The engine writes a flat ground on every slide; swap it for the beat's pattern picture.
-    const zip = await req('jszip').loadAsync(readFileSync(pptx))
+    const zip = await req('jszip').loadAsync(readFileSync(draft))
     images.forEach((png, n) => zip.file(`ppt/media/scene-bg-${n}.png`, readFileSync(png)))
     for (let i = 0; i < spec.lines.length; i++) {
       const slide = `ppt/slides/slide${i + 1}.xml`
