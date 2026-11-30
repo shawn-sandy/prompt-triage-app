@@ -32,4 +32,4 @@ All from `video/promo-deck/script.txt` on the `video/promo-deck-spec` branch, at
 - 116 sessions, 61 cheaper picks, ~$159 vs ~$351, the caveats, "ask first": paragraph 12.
 - Vague prompt, Refine prompt, "tell me": last paragraph.
 - Alternative hook: paragraphs 1 and 11.
-- Install command and repo link: short.json (closing scene), not script.txt.
+- Install command and repo link: [short.json](https://github.com/shawn-sandy/prompt-triage-app/blob/ba428ad0d5abfa48f88e295d72819c5db2daaf35/video/promo-deck/short.json) (closing scene), not script.txt.
