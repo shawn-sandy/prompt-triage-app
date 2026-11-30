@@ -11,7 +11,7 @@ My numbers, across 116 rated sessions: I took the cheaper pick 61 times. That wo
 
 That is an estimate from my own sessions, not a bill, and it is not all the plugin. My work changed too. Hard jobs still get the big model. The rating just makes you ask first.
 
-Try it: open a new session, type something vague on purpose, and pick Refine prompt. If the rating gets it wrong, tell me. I want to hear about it.
+Try it: open a new session, type something vague on purpose, and pick Refine prompt (or run /refine-prompt with it if no dialog appears). If the rating gets it wrong, tell me. I want to hear about it.
 
 claude plugin install prompt-triage --marketplace shawn-sandy/prompt-triage
 github.com/shawn-sandy/prompt-triage
@@ -24,6 +24,8 @@ Every Claude Code session starts on whatever model you used last, usually the bi
 Nothing checks whether that model fits the task.
 
 ## Sources
+
+All from `video/promo-deck/script.txt` on the `video/promo-deck-spec` branch, at commit ba428ad (https://github.com/shawn-sandy/prompt-triage-app/blob/ba428ad0d5abfa48f88e295d72819c5db2daaf35/video/promo-deck/script.txt), unless noted.
 
 - Fable/high effort, 25% in one day: script paragraph 2.
 - One Haiku call, the four routes, no dialog on a match: paragraph 3. "Dialog, not an override": paragraph 4.

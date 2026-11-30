@@ -24,11 +24,11 @@ One call to `haiku` at low effort rates your first prompt:
 - complex goes to Opus
 - long-running goes to Fable
 
-If the suggestion matches your model, there is no dialog at all. When there is one, it is a dialog, not an override. **Switch** moves the whole session, and since 0.7.6 that includes compaction, recaps and prompt suggestions. A read-as line restates your prompt so a misread shows early.
+If the suggestion matches your model, there is no dialog at all. When there is one, it is a dialog, not an override. **Switch** moves the whole session, and since 0.7.6 that includes compaction, recaps and prompt suggestions. For moderate, complex and long-running prompts, a read-as line restates your prompt so a misread shows early.
 
 ## Sometimes the fix is effort, not the model
 
-For a simple prompt, the dialog offers **Keep model, effort low**, the one case where the plugin lowers effort. Moderate, complex and long-running ratings set a `medium` floor for the session. More in [The effort floor](/posts/post-2).
+For a simple prompt, the dialog offers both a switch to Haiku and **Keep model, effort low**, the one case where the plugin lowers effort. On Opus or Fable the switch comes first, since it saves far more. Moderate, complex and long-running ratings set a `medium` floor for the session. More in [The effort floor](/posts/post-2).
 
 ## Catch the placeholder before you hit Enter
 
@@ -36,11 +36,11 @@ For a simple prompt, the dialog offers **Keep model, effort low**, the one case 
 
 ## Watch the context
 
-A session row shows cost, prompts and tokens in context. At 50,000 tokens the **Manage context** button appears; at 120,000, compact is recommended.
+A session row shows cost, prompts and tokens in context. On a context window of 200,000 tokens or more, the **Manage context** button appears at 50,000 tokens and compact is recommended from 120,000. On a smaller window both come sooner.
 
 ## Receipts, not vibes
 
-The plugin logs every rating with the model before and after and the option you picked, but no prompt text. `/triage-stats` reads that log and shows the cost per decision. It makes no model call. More in [the decision log](/posts/decision-log).
+The plugin logs every rating with the model before and after and the option you picked, but no prompt text, and keeps the newest 200 entries. `/triage-stats` reads that log and shows the cost per decision. It makes no model call. More in [the decision log](/posts/decision-log).
 
 Before November 3, 92% of my replies came from Opus or Fable and Sonnet handled 6%. After, Sonnet was at 34%. Across 116 rated sessions I took the cheaper pick 61 times: 38 on Sonnet, 23 on Haiku. That work cost about $159. The same tokens at Opus rates would be about $351.
 
@@ -52,4 +52,4 @@ That is an estimate from my own sessions, not a bill, and it is not all the plug
 claude plugin install prompt-triage --marketplace shawn-sandy/prompt-triage
 ```
 
-Open a new session, type something vague on purpose and pick **Refine prompt**. The first prompt costs one small Haiku request to rate. Each refinement adds one more, and a second if you answer its questions, and the rewrite is rated again when you send it. If the rating gets it wrong, [tell me](https://github.com/shawn-sandy/prompt-triage).
+Open a new session, type something vague on purpose and pick **Refine prompt**. If no dialog appears because the rating matched your model, run `/refine-prompt` with the prompt instead. The first prompt costs one small Haiku request to rate. Each refinement adds one more, and a second if you answer its questions, and the rewrite is rated again when you send it. If the rating gets it wrong, [tell me](https://github.com/shawn-sandy/prompt-triage).
