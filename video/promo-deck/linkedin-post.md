@@ -11,7 +11,7 @@ My numbers, across 116 rated sessions: I took the cheaper pick 61 times. That wo
 
 That is an estimate from my own sessions, not a bill, and it is not all the plugin. My work changed too. Hard jobs still get the big model. The rating just makes you ask first.
 
-Try it: open a new session, type something vague on purpose, and pick Refine prompt (or run /refine-prompt with it if no dialog appears). If the rating gets it wrong, tell me. I want to hear about it.
+Try it: open a new session, type something vague on purpose, and pick Refine prompt (no dialog means it matched your model and was sent, so use /refine-prompt on the next one). If the rating gets it wrong, tell me. I want to hear about it.
 
 claude plugin install prompt-triage --marketplace shawn-sandy/prompt-triage
 github.com/shawn-sandy/prompt-triage

@@ -82,6 +82,12 @@ describe('FeatureCards.astro', () => {
       expect(countAttr(html, 'data-card')).toBe(2)
       expect(countAttr(html, 'data-card-code')).toBe(0)
       expect(countTag(html, 'li')).toBe(total - 2)
+
+      // Removing the code block must not drop what the promoted cards show.
+      for (const feature of getTopFeatures(6).slice(0, 2)) {
+        expect(html).toContain(escapeText(feature.title))
+        expect(html).toContain(escapeText(feature.description))
+      }
     })
 
     it('loses no feature when tiering', async () => {
