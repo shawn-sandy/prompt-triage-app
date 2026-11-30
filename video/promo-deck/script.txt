@@ -18,8 +18,8 @@ Watch the context before it costs you. A session estimate row shows cost, prompt
 
 Receipts, not vibes. Slash triage-stats logs every rating, with the model before and after and the option you picked, but no prompt text. It shows the cost per decision, and it makes no model call.
 
-Did it save me anything? Too early to say. Five of fifteen sessions after install ran entirely on Sonnet, against none of twenty-nine before. But most of that drop is not the plugin. The rating call costs about three hundredths of a cent per session.
+Ask first, pay less. Every Claude Code session starts on whatever model you used last, usually the biggest one. Prompt Triage rates your prompt before you send it, then nudges the default from the biggest model to the cheapest one that will do. Before November third, ninety-two percent of my replies came from Opus or Fable, and Sonnet handled six percent. After, Sonnet was at thirty-four percent.
 
-Here is where it falls short. The first prompt waits up to ten seconds. The rating can over-reach. The effort floor applies to prompt one only. State lives in memory, so a reload resets the override. Cost can be mispriced. And whether each switch was the right call is not measured yet.
+Across one hundred sixteen rated sessions, I took the cheaper pick sixty-one times: thirty-eight on Sonnet, twenty-three on Haiku. That cheaper work cost about one hundred fifty-nine dollars. The same tokens at Opus rates would be about three hundred fifty-one. That is an estimate from my own sessions, not a bill. And it is not all the plugin. My work changed too, and Fable five point two replaced Fable five. Hard jobs still get the big model. The rating just makes you ask first.
 
 Try it on a vague prompt. Open a new session, type something vague on purpose, and pick Refine prompt. It costs one small haiku request per session, plus one each time you refine. If the rating gets it wrong, tell me.
