@@ -28,7 +28,7 @@ If the suggestion matches your model, there is no dialog at all. When there is o
 
 ## Sometimes the fix is effort, not the model
 
-Simple prompts keep your model with effort low. Moderate sets a medium floor; complex and long-running set a high floor. Run `/effort` and the floor goes away.
+For a simple prompt, the dialog offers **Keep model, effort low**, the one case where the plugin lowers effort. Moderate, complex and long-running ratings set a `medium` floor for the session. More in [The effort floor](/posts/post-2).
 
 ## Catch the placeholder before you hit Enter
 
@@ -40,7 +40,7 @@ A session row shows cost, prompts and tokens in context. At 50,000 tokens the **
 
 ## Receipts, not vibes
 
-`/triage-stats` logs every rating with the model before and after and the option you picked, but no prompt text. It makes no model call.
+The plugin logs every rating with the model before and after and the option you picked, but no prompt text. `/triage-stats` reads that log and shows the cost per decision. It makes no model call. More in [the decision log](/posts/decision-log).
 
 Before November 3, 92% of my replies came from Opus or Fable and Sonnet handled 6%. After, Sonnet was at 34%. Across 116 rated sessions I took the cheaper pick 61 times: 38 on Sonnet, 23 on Haiku. That work cost about $159. The same tokens at Opus rates would be about $351.
 
@@ -52,4 +52,4 @@ That is an estimate from my own sessions, not a bill, and it is not all the plug
 claude plugin install prompt-triage --marketplace shawn-sandy/prompt-triage
 ```
 
-Open a new session, type something vague on purpose and pick **Refine prompt**. It costs one small Haiku request per session, plus one each time you refine. If the rating gets it wrong, [tell me](https://github.com/shawn-sandy/prompt-triage).
+Open a new session, type something vague on purpose and pick **Refine prompt**. The first prompt costs one small Haiku request to rate. Each refinement adds one more, and a second if you answer its questions, and the rewrite is rated again when you send it. If the rating gets it wrong, [tell me](https://github.com/shawn-sandy/prompt-triage).
