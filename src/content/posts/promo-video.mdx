@@ -1,0 +1,55 @@
+---
+title: 'Watch: prompt-triage, the right model before the work starts'
+pubDate: 2026-11-30T10:00:00Z
+description: 'A short video tour of prompt-triage: the first-prompt rating, the effort floor, Refine prompt, the context row and what it saved me.'
+author: 'Shawn Sandy'
+tags: ['claude-code', 'prompt-triage', 'video']
+publish: true
+---
+
+import Youtube from '#components/astro/Youtube.astro'
+
+<Youtube id="-i6QudEqLws" title="prompt-triage: the right model, before the work starts" />
+
+Nothing checks whether your model fits the task. You pick it before you know what the task is, and a new session starts on whatever you used last. I once left a session on Fable at high effort and forgot to switch back. That cost 25% of my weekly tokens, in one day.
+
+prompt-triage is a Claude Code mod that picks the right model before the work starts. The video walks through it. Here is the short version.
+
+## One rating, one suggestion
+
+One call to `haiku` at low effort rates your first prompt:
+
+- simple goes to Haiku
+- moderate goes to Sonnet
+- complex goes to Opus
+- long-running goes to Fable
+
+If the suggestion matches your model, there is no dialog at all, except that in the desktop app a complex or long-running rating still offers **Open in a new session**. When there is one, it is a dialog, not an override. **Switch** moves the whole session, and since 0.7.6 that includes compaction, recaps and prompt suggestions. For moderate, complex and long-running prompts, a read-as line restates your prompt so a misread shows early.
+
+## Sometimes the fix is effort, not the model
+
+For a simple prompt, the dialog offers both a switch to Haiku and **Keep model, effort low**, the one case where the plugin lowers effort. On Opus or Fable the switch comes first, since it saves far more. Moderate, complex and long-running ratings set a `medium` floor for the session, unless you dismiss the dialog. More in [The effort floor](/posts/post-2).
+
+## Catch the placeholder before you hit Enter
+
+**Refine prompt** sends a draft to Haiku for review, asks up to three questions and rewrites it into your prompt box. Nothing is sent until you press Enter, unless the review fails, in which case your original prompt is sent. You can run it any time with `/refine-prompt`. More in [Refine a prompt before you send it](/posts/refine-prompt).
+
+## Watch the context
+
+A session row shows cost, prompts and tokens in context. On a context window of 200,000 tokens or more, the **Manage context** button appears at 50,000 tokens and compact is recommended from 120,000. On a smaller window both come sooner.
+
+## Receipts, not vibes
+
+The plugin logs each rated session with the model before and after and the option you picked, but no prompt text, and keeps the newest 200 entries. A refined rewrite you never send leaves no entry. `/triage-stats` reads that log and shows the cost per decision. It makes no model call. More in [the decision log](/posts/decision-log).
+
+Before November 3, 92% of my replies came from Opus or Fable and Sonnet handled 6%. After, Sonnet was at 34%. Across 116 rated sessions I took the cheaper pick 61 times: 38 on Sonnet, 23 on Haiku. That work cost about $159. The same tokens at Opus rates would be about $351.
+
+That is an estimate from my own sessions, not a bill, and it is not all the plugin. My work changed too, and Fable 5.2 replaced Fable 5. Hard jobs still get the big model. The rating just makes you ask first.
+
+## Try it
+
+```text
+claude plugin install prompt-triage --marketplace shawn-sandy/prompt-triage
+```
+
+Open a new session, type something vague on purpose and pick **Refine prompt**. If no dialog appears, the rating matched your model and the prompt has already been sent; run `/refine-prompt` before your next prompt instead. The first prompt costs one small Haiku request to rate. Each refinement adds one more, and a second if you answer its questions. A rewrite from the first-prompt dialog is rated again when you send it. If the rating gets it wrong, [tell me](https://github.com/shawn-sandy/prompt-triage).
