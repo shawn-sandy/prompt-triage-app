@@ -1,0 +1,25 @@
+Nothing checks whether your model fits the task. This is prompt-triage, a Claude Code mod that picks the right model before the work starts.
+
+You pick the model before you know the task. I once left a session on Fable at high effort and forgot to switch back. That cost twenty-five percent of my weekly tokens, in one day.
+
+One call to haiku at low effort rates your first prompt. Simple goes to haiku, moderate to sonnet, complex to opus, and long-running to fable. If the suggestion matches your model, there is no dialog at all.
+
+It is a dialog, not an override. Switch moves the whole session. Keep model, effort low is offered for simple prompts. A read-as line restates your prompt so a misread shows early. And a long-running rating offers one click down to opus.
+
+Sometimes the fix is effort, not the model. Simple keeps your model with effort low. Moderate, complex and long-running each set a medium floor. Run slash effort and the floor goes away.
+
+Catch the leftover placeholder before you hit Enter. Say you type, make the login better, with a bracket placeholder still in it. Refine sends it to haiku for review, asks up to three questions, and rewrites the prompt into your prompt box. Nothing is sent until you press Enter.
+
+You can refine any prompt, any time. Type slash refine-prompt, then your prompt. Pickers sit in a band above the prompt box. A refine button reviews a draft while you type. And restore original keeps your first version.
+
+New in zero point seven point six: one switch, whole session. Before, switching to haiku moved only the main chat. Compaction, recap and prompt suggestions stayed on the old model. Now a new fetch hook rewrites the model in those requests, just before they are sent.
+
+Watch the context before it costs you. A session estimate row shows cost, prompts, and tokens in context. At fifty thousand tokens, the manage context button appears. At one hundred twenty thousand, compact is recommended.
+
+Receipts, not vibes. The plugin logs every rating, with the model before and after and the option you picked, but no prompt text. Slash triage-stats shows the cost per decision, and it makes no model call.
+
+Ask first, pay less. Every Claude Code session starts on whatever model you used last, usually the biggest one. Prompt Triage rates your prompt before you send it, then nudges the default from the biggest model to the cheapest one that will do. Before November third, ninety-two percent of my replies came from Opus or Fable, and Sonnet handled six percent. After, Sonnet was at thirty-four percent.
+
+Across one hundred sixteen rated sessions, I took the cheaper pick sixty-one times: thirty-eight on Sonnet, twenty-three on Haiku. That cheaper work cost about one hundred fifty-nine dollars. The same tokens at Opus rates would be about three hundred fifty-one. That is an estimate from my own sessions, not a bill. And it is not all the plugin. My work changed too, and Fable five point two replaced Fable five. Hard jobs still get the big model. The rating just makes you ask first.
+
+Try it on a vague prompt. Open a new session, type something vague on purpose, and pick Refine prompt. The rating costs one small haiku request per session. Each refine adds one more, a second if you answer its questions, and the rewrite is rated again when you send it. If the rating gets it wrong, tell me.
