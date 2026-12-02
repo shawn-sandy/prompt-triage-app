@@ -25,7 +25,7 @@ export const SITE_TITLE = 'Prompt Triage'
 export const SITE_DESCRIPTION =
   'A Claude Code plugin that rates your first prompt, suggests the right model, raises low effort and helps you refine vague prompts.'
 export const SITE_LOGO = '/logo.png'
-export const PAGINATION_COUNT: number = 2
+export const PAGINATION_COUNT: number = 5
 export const CONTACT_INFO = {
   name: 'Email',
   url: '/success',

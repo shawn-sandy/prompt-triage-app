@@ -11,15 +11,17 @@ prompt-triage keeps two records of what a session costs. The status row shows th
 
 ## The status row
 
-After the first prompt, the bottom row of the band's **Triage** section shows a **Session estimate**: what the session has cost, how many prompts it has had, how many tokens are in the context window and what share of it they fill, with a **Manage context** button that the share decides.
+After the first prompt, the bottom row of the band's **Triage** section shows a **Session estimate**: what the session has cost, how many prompts it has had, how long it has been active, how many tokens are in the context window and what share of it they fill, with a **Manage context** button that the share decides.
 
 ```text
-Session estimate: $0.42 · 3 prompts · 52.6K tokens · 26% context   Manage context
+Session estimate: $0.42 · 3 prompts · 3m 5s active · 52.6K tokens · 26% context   Manage context
 ```
 
 The figures update whenever the engine reports that the cost or context moved, after each turn, and after `/clear` and a compaction. The row shows whatever the `band` setting is.
 
 Only prompts you send count, from any surface. Slash commands such as `/compact` do not, nor do messages delivered to the session (a background task's notification, a scheduled prompt, another session's message). There is one exception. After `/resume` or `/branch`, and after a reload mid-conversation, the count is read from the transcript again. That transcript also holds the slash commands typed earlier in the conversation, so those can count until a `/clear`. A compaction keeps the count, and `/clear` starts it over.
+
+The active time is the summed run time of the session's main-loop turns, tool time included; subagent turns run inside a main turn, so they are not added again. It appears once it reaches a second, as `42s`, `19m 38s` or `1h 5m`, and updates when a turn completes, not while one runs. It is held in memory only, so `/clear`, `/resume`, `/branch` and a reload of the mod start it over, and it will not match the desktop app's own active figure exactly.
 
 The button's cutoffs are 25% and 60% of the context window, with the window counted as at most 200,000 tokens, since each turn re-reads the whole context. So on a window of 200,000 tokens or more the button appears from 50,000 tokens and Compact is recommended from 120,000. On a smaller window the reported percent is reached first, so both come sooner. The row itself still shows the percent of the whole window, so on a 1M window the button appears when the row reads 5%, and Compact is recommended from 12%, not 25% and 60%, which would be 250,000 and 600,000 tokens. Below the first cutoff, or before a fresh conversation's first response, the row draws no button, since nothing needs clearing. Pressing the button opens a dialog that offers both **Clear** and **Compact**, recommending **Clear** below the second cutoff and **Compact** from there. **Compact** keeps a summary to go on with the task, and **Clear** starts fresh for an unrelated one. The choice runs `/compact` or `/clear` once the session is idle. Closing the dialog runs nothing.
 
@@ -32,7 +34,7 @@ Each time the plugin rates a first prompt it appends one entry to a log in its s
 - the option chosen, or `none asked` when no dialog was shown, `dismissed`, or **Open in a new session**,
 - a random `id`, which links to nothing outside the log, and the UTC date it was logged,
 - once the session has spent anything, its `cost` in US dollars, as `/cost` totals it, counted from after the decision was logged so the rating call itself is left out,
-- the `prompts` you have sent since the decision (slash commands do not count), the `ctx` percent of the context window in use at the end of the latest turn, and the `effort` level the latest main-loop request ran at.
+- the `prompts` you have sent since the decision (slash commands do not count), the `ctx` percent of the context window in use and the `tokens` in it at the end of the latest turn, and the `effort` level the latest main-loop request ran at.
 
 There is one exception. When you choose **Refine prompt** and the review succeeds, nothing is logged yet. The rewrite is rated and logged when you send it, so one prompt counts once, and a rewrite you never send leaves no entry. If the review fails, the original prompt is sent and the session is logged as **Refine prompt**.
 
@@ -44,7 +46,10 @@ Free text typed under "Other" is recorded as `other`, plus the model alias it na
 
 - the average cost of each rating and choice (switched model, low effort, kept the model, or handed off to a new session),
 - the average prompts sent and context percent for each rating,
-- the average cost of each rating and effort level.
+- the average cost of each rating and effort level, with the average tokens of those sessions,
+- the average tokens of each rating and choice, in compact form such as `45K`, and the average tokens per prompt over the sessions that sent one.
+
+When no session has a tokens reading yet, one line replaces that table. Entries logged before 0.10.0 have none, so it fills as new sessions record them.
 
 An entry missing one figure is left out of that average only, and `/triage-stats` says under the tables that they show which choices went with cheaper, shorter or fuller sessions, not that a choice made them so.
 
@@ -61,4 +66,4 @@ That counts only entries logged on that UTC date or later, and names the date in
 - A session's cost is everything the session spent after its decision was logged, including subagents and any other plugin's model calls, until the session ends or `/clear`, `/resume` or `/branch` runs.
 - The log is one list that every session appends to without a lock, since the store has no atomic update. Two sessions rating their first prompt within the same few milliseconds can lose one entry. The log is a tally, so a missing row costs nothing else.
 - An entry already pushed out by the 200-entry cap is not updated or added back.
-- `ctx` is the latest reading, not a peak, so a compaction late in a session lowers it.
+- `ctx` and `tokens` are the latest reading, not a peak or a running total, so a compaction late in a session lowers them.

@@ -31,7 +31,7 @@ or that contains a no-word such as "no" or "don't", switches nothing. Use `/mode
 
 ## One tier down, and how far up
 
-A `long-running` rating also offers **Switch to opus** under the `fable` suggestion, whenever opus is
+A `long-running` rating also offers **Switch to opus (medium effort or higher)** under the `fable` suggestion, whenever opus is
 itself a step up from your current model. `fable` is the priciest suggestion, and the plugin's rating eval over-rates some `complex` prompts as `long-running`, so the tier
 below is one click away rather than something to type under "Other". No other rating offers a step
 down. On Fable, Mythos or a model name the plugin does not recognize, such as `Default (recommended)`,
@@ -61,8 +61,10 @@ first. See [the effort floor](/posts/post-2).
 ## Open in a new session
 
 In the desktop app, a `complex` or `long-running` rating also offers **Open in a new session**, even
-when the suggested model already matches yours. Choosing it adds context asking Claude to start a
-fresh session with `start_session` instead of doing the task in this one. The plugin cannot start
+when the suggested model already matches yours. Choosing it adds context asking Claude to offer a
+fresh session with `start_session` instead of doing the task in this one, and you start it from the
+offer card. An offer, rather than a session started outright, is what auto mode allows, since the
+request comes from the plugin and not from you. The plugin cannot start
 the session itself, so this depends on Claude following that instruction.
 
 For any later prompt in the desktop app, the **Run in** picker in the band above the prompt input does the same: set it
