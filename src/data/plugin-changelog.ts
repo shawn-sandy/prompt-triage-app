@@ -1,6 +1,6 @@
 /**
  * Release history of the prompt-triage plugin, written from the commit history
- * of github.com/shawn-sandy/prompt-triage (HEAD d6bbfef, 2026-11-16).
+ * of github.com/shawn-sandy/prompt-triage (HEAD 364e9de, 2026-12-01).
  *
  * Every commit is listed once, under the release that shipped it. Because the
  * history is linear, that is the first `chore: bump version to X` commit after
@@ -41,6 +41,98 @@ export type Release = {
 export const UNRELEASED = 'Unreleased'
 
 export const pluginChangelog: Release[] = [
+  {
+    version: '0.10.0',
+    date: '2026-12-01',
+    tagged: true,
+    changes: [
+      {
+        group: 'Added',
+        text: '`/triage-stats` reports tokens next to cost: a table for each rating and choice with the sessions that have a reading, their average tokens in compact form (`45K`) and the average tokens per prompt, and an average tokens column in the cost-by-effort table.',
+        ref: 83,
+      },
+      {
+        group: 'Added',
+        text: 'Each decision log entry records `tokens`, the tokens in the context window at the end of the latest turn. Like `ctx`, it measures how full the context is, not a running total, so a compaction lowers it.',
+        ref: 83,
+      },
+      {
+        group: 'Changed',
+        text: 'The status row and `/triage-stats` format token counts the same way. When no session has a reading, one line replaces the tokens table, and notes under it count the sessions left out for a missing or unreadable reading.',
+        ref: 83,
+      },
+    ],
+  },
+  {
+    version: '0.9.2',
+    date: '2026-11-20',
+    tagged: true,
+    changes: [
+      {
+        group: 'Docs, CI and tooling',
+        text: '`hooks/register.ts` is split into `hooks/lib/` modules (models, override, stats, decision log, count and pickers), cutting it from 1,280 lines to 807 with the same public exports. The version-bump workflow now watches `hooks/lib/` too.',
+        ref: 77,
+      },
+    ],
+  },
+  {
+    version: '0.9.1',
+    date: '2026-11-20',
+    tagged: true,
+    changes: [
+      {
+        group: 'Fixed',
+        text: 'Open in a new session and Run in: New session now ask Claude for a `start_session` offer instead of starting the session outright. In auto mode the outright start was blocked every time, because the request came from the plugin, not from you; the offer card you click is the approval auto mode allows.',
+        ref: 80,
+      },
+      {
+        group: 'Docs, CI and tooling',
+        text: 'A hook in the repo runs `claude plugin validate .` after each edit and reports a broken manifest straight away.',
+        ref: 78,
+      },
+    ],
+  },
+  {
+    version: '0.9.0',
+    date: '2026-11-17',
+    tagged: true,
+    changes: [
+      {
+        group: 'Changed',
+        text: 'The opus button reads "Switch to opus (medium effort or higher)", and a `complex` rating\'s dialog says opus at medium effort is the recommended default for it. The label is cosmetic: the decision log still records `Switch to opus`.',
+        ref: 75,
+      },
+    ],
+  },
+  {
+    version: '0.8.1',
+    date: '2026-11-17',
+    tagged: true,
+    changes: [
+      {
+        group: 'Fixed',
+        text: 'When the prompt box refuses a refined prompt, the fill is tried once more after a second, unless the session has no prompt box or you typed in the box meanwhile, so your draft is never written over.',
+        ref: 73,
+      },
+      {
+        group: 'Fixed',
+        text: 'If the fill is still refused, the note names why (a dialog was open, the session has no prompt box, or no reason given) and shows the rewrite on one readable row instead of raw line breaks.',
+        ref: 73,
+      },
+    ],
+  },
+  {
+    version: '0.8.0',
+    date: '2026-11-17',
+    tagged: true,
+    changes: [
+      {
+        group: 'Added',
+        text: 'The Session estimate row shows how long the session has been active, for example `3m 5s active`: the summed run time of its main-loop turns. It appears once the total reaches a second, and `/clear`, `/resume` and `/branch` start it over.',
+        ref: 71,
+      },
+    ],
+  },
   {
     version: '0.7.6',
     date: '2026-11-16',

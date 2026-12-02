@@ -19,6 +19,8 @@ For any prompt, at any point in the session:
 
 It asks the same questions, shows the issues and puts the rewrite in the prompt box. Nothing is sent until you press Enter. Versions up to 0.3.3 called this command `/improve`; that name no longer runs.
 
+If the prompt box refuses the rewrite, for example because a dialog holds the keys, the plugin tries once more after a second. It skips the retry when the session has no prompt box, or when you typed in the box meanwhile, so your draft is never written over. If the box still refuses, a note names the reason and shows the rewrite on one row for you to copy.
+
 Choosing **Refine prompt** in the dialog logs nothing while the review succeeds; the rewrite is logged when you send it, so one prompt counts once. If the review fails, the original prompt is sent and that session is logged as **Refine prompt**.
 
 ## The refine band

@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   prompt suggestions, why it runs no `/model`, and its limits) and `/posts/release-0-7-6` (the
   200,000-token cutoffs, the refine fix and the typecheck repair)
 
+- **prompt-triage 0.8.0 to 0.10.0**: `src/data/plugin-changelog.ts` gains the six releases from
+  0.8.0 to 0.10.0, and `/posts/release-0-10-0` covers them: active time on the status row, the
+  refine fill retry, the opus medium-effort label, the `start_session` offer that auto mode allows,
+  the `hooks/lib/` split and context tokens in `/triage-stats`. The decision log, content overview,
+  first-prompt and About copy now describe the active time, the `tokens` field, the new opus label
+  and the offer card
+
 - **Dashboard app shell** (`src/layouts/Dashboard.astro`, `src/components/dashboard/`): `/dashboard`,
   `/dashboard/users` and `/profile` now share a dashboard layout with its own sidebar in place of
   the site navigation and footer
