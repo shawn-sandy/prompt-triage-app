@@ -29,7 +29,7 @@ The plugin registers sixteen hooks in `hooks/register.ts`. `prompt.submit` and `
 
 ## Run it from source
 
-All of the plugin's logic is in `hooks/register.ts`, and its tests are in `hooks/register.test.ts`. From a clone of the repository:
+The plugin's entry point is `hooks/register.ts`, which registers the hooks and commands; since 0.9.2 the pure logic it uses lives in `hooks/lib/` (models, the model override, stats, the decision log, the prompt count and the pickers). Its tests are in `hooks/register.test.ts`. From a clone of the repository:
 
 ```bash
 claude --plugin-dir .          # load the plugin from this folder
@@ -37,4 +37,4 @@ claude plugin validate .       # check the manifest and hooks module
 claude plugin test .           # run hooks/register.test.ts
 ```
 
-Installed users only get an update when `version` in `.claude-plugin/plugin.json` changes. You do not edit it by hand: the `bump-version` workflow does it when a push to `main` changes `hooks/register.ts`, `hooks/hooks.json` or the workflow file itself. It raises the minor number if a pushed commit subject starts with `feat:` or `feat(scope):`, and the patch number otherwise. It commits the new version to a `bump/v<version>` branch and opens a pull request for it. When that pull request merges, the `release-version` workflow publishes a GitHub release tagged `prompt-triage--v<version>`.
+Installed users only get an update when `version` in `.claude-plugin/plugin.json` changes. You do not edit it by hand: the `bump-version` workflow does it when a push to `main` changes `hooks/register.ts`, anything under `hooks/lib/`, `hooks/hooks.json` or the workflow file itself. It raises the minor number if a pushed commit subject starts with `feat:` or `feat(scope):`, and the patch number otherwise. It commits the new version to a `bump/v<version>` branch and opens a pull request for it. When that pull request merges, the `release-version` workflow publishes a GitHub release tagged `prompt-triage--v<version>`.
